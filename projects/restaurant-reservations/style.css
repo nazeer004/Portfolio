@@ -188,3 +188,7 @@
 .time-options button{font-weight:600}
 .time-options button.selected{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 @media(max-width:420px){.date-choices{gap:5px}.date-choice{min-height:68px}.date-choice small{font-size:7px}.date-choice b{font-size:20px}}
+
+.booking-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.booking-field input[type=email]{display:block}
+.submit-button:disabled{opacity:.65;cursor:wait}
