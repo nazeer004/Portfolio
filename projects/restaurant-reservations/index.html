@@ -91,7 +91,12 @@
     <form id="bookingForm" novalidate>
       <section class="booking-step" id="bookingStep1" aria-labelledby="stepTitle1">
         <div class="step-heading"><h4 id="stepTitle1">When are you coming?</h4><p>Start with the day and your party size.</p></div>
-        <label class="booking-field" for="date">DATE<input name="date" id="date" type="date" required></label>
+        <input name="date" id="date" type="hidden" required>
+        <div class="booking-field calendar-field"><span class="field-label">SELECT A DATE</span><div class="calendar" id="calendar">
+          <div class="calendar-head"><button type="button" id="prevMonth" aria-label="Previous month">‹</button><strong id="calendarMonth"></strong><button type="button" id="nextMonth" aria-label="Next month">›</button></div>
+          <div class="calendar-weekdays"><span>SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span></div>
+          <div class="calendar-days" id="calendarDays"></div>
+        </div></div>
         <div class="booking-field"><span class="field-label">HOW MANY GUESTS?</span><div class="guest-picker"><button type="button" id="guestMinus" aria-label="Remove one guest">−</button><strong id="guestCount">2</strong><span>guests</span><button type="button" id="guestPlus" aria-label="Add one guest">+</button></div></div>
         <p class="booking-error" id="step1Error" role="alert"></p>
         <button class="button button-dark submit-button" id="continueBooking" type="button">CHOOSE A TIME <span>→</span></button>
@@ -100,9 +105,8 @@
         <button class="booking-back" id="backBooking" type="button">← BACK</button>
         <div class="step-heading"><h4 id="stepTitle2">What time works?</h4><p>Choose a time and where you'd like to sit.</p></div>
         <div class="booking-summary" id="visitSummary"></div>
-        <div class="booking-field"><span class="field-label">AVAILABLE TIMES <small class="availability-note">SAMPLE TIMES</small></span><div class="time-options" id="timeOptions">
-          <button type="button" data-time="12:00 PM">12:00</button><button type="button" data-time="12:30 PM">12:30</button><button type="button" data-time="1:00 PM">1:00</button><button type="button" data-time="1:30 PM">1:30</button><button type="button" data-time="7:00 PM">7:00</button><button type="button" data-time="7:30 PM">7:30</button><button type="button" data-time="8:00 PM">8:00</button><button type="button" data-time="8:30 PM">8:30</button><button type="button" data-time="9:00 PM">9:00</button>
-        </div></div>
+        <div class="booking-field"><span class="field-label">CHOOSE A TIME <small class="availability-note">SAMPLE TIMES</small></span><div class="time-group"><span>LUNCH</span><div class="time-options" id="timeOptions">
+          <button type="button" data-time="12:00 PM">12:00</button><button type="button" data-time="12:30 PM">12:30</button><button type="button" data-time="1:00 PM">1:00</button><button type="button" data-time="1:30 PM">1:30</button></div></div><div class="time-group"><span>DINNER</span><div class="time-options dinner-times"><button type="button" data-time="7:00 PM">7:00</button><button type="button" data-time="7:30 PM">7:30</button><button type="button" data-time="8:00 PM">8:00</button><button type="button" data-time="8:30 PM">8:30</button><button type="button" data-time="9:00 PM">9:00</button></div></div></div>
         <div class="booking-field"><span class="field-label">SEATING PREFERENCE</span><div class="seating-options" id="seatingOptions"><button type="button" class="selected" data-area="Indoor" aria-pressed="true"><b>INDOOR</b><small>Relaxed dining room</small></button><button type="button" data-area="Outdoor" aria-pressed="false"><b>OUTDOOR</b><small>Open-air seating</small></button></div></div>
         <p class="booking-error" id="step2Error" role="alert"></p>
         <button class="button button-dark submit-button" id="continueDetails" type="button">CONTINUE <span>→</span></button>
