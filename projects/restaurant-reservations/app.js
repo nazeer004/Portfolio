@@ -34,6 +34,21 @@ function setStep(number){
  const focusTarget=number===1?document.querySelector('.calendar-day.selected')||document.getElementById('nextMonth'):number===2?timeOptions.querySelector('button'):document.getElementById('guestName');
  if(focusTarget)focusTarget.focus({preventScroll:true});
 }
+function renderQuickDates(){
+ const wrap=document.getElementById('dateChoices');wrap.innerHTML='';
+ for(let i=0;i<5;i++){
+  const d=new Date(today);d.setDate(today.getDate()+i);const iso=toISO(d);
+  const button=document.createElement('button');button.type='button';
+  button.className='date-choice'+(selectedDate===iso?' selected':'');
+  button.setAttribute('aria-pressed',String(selectedDate===iso));
+  const day=document.createElement('small');day.textContent=i===0?'TODAY':d.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase();
+  const num=document.createElement('b');num.textContent=String(d.getDate());
+  const mon=document.createElement('small');mon.textContent=d.toLocaleDateString('en-US',{month:'short'}).toUpperCase();
+  button.append(day,num,mon);
+  button.addEventListener('click',()=>{selectedDate=iso;dateInput.value=iso;renderQuickDates();renderCalendar();});
+  wrap.append(button);
+ }
+}
 function renderCalendar(){
  const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
  document.getElementById('calendarMonth').textContent=calendarMonth.toLocaleDateString('en-US',{month:'long',year:'numeric'});
@@ -51,7 +66,13 @@ function renderCalendar(){
 }
 document.getElementById('prevMonth').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar();});
 document.getElementById('nextMonth').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar();});
-renderCalendar();
+renderCalendar();renderQuickDates();
+document.getElementById('toggleCalendar').addEventListener('click',()=>{
+ const calendar=document.getElementById('calendar'),open=calendar.hidden;
+ calendar.hidden=!open;
+ document.getElementById('toggleCalendar').innerHTML=open?'CLOSE CALENDAR <span>−</span>':'CHOOSE ANOTHER DATE <span>＋</span>';
+ if(open)renderCalendar();
+});
 function updateGuests(){guestCount.textContent=String(guests);}
 document.getElementById('guestMinus').addEventListener('click',()=>{guests=Math.max(1,guests-1);updateGuests();});
 document.getElementById('guestPlus').addEventListener('click',()=>{guests=Math.min(8,guests+1);updateGuests();});
