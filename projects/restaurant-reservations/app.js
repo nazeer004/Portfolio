@@ -63,9 +63,9 @@ document.getElementById('continueBooking').addEventListener('click',()=>{
  document.getElementById('visitSummary').textContent=date.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+guests+' guests';
  setStep(2);
 });
-timeOptions.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+document.querySelectorAll('.time-options button').forEach(button=>button.addEventListener('click',()=>{
  selectedTime=button.dataset.time;
- timeOptions.querySelectorAll('button').forEach(item=>{
+ document.querySelectorAll('.time-options button').forEach(item=>{
   const active=item===button;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active));
  });
  document.getElementById('step2Error').textContent='';
@@ -107,7 +107,7 @@ form.addEventListener('submit',event=>{
 document.getElementById('newBooking').addEventListener('click',()=>{
  form.reset();guests=2;selectedTime='';selectedArea='Indoor';updateGuests();
  selectedDate=todayISO;dateInput.value=todayISO;calendarMonth=new Date(today.getFullYear(),today.getMonth(),1);renderCalendar();
- timeOptions.querySelectorAll('button').forEach(button=>{button.classList.remove('selected');button.setAttribute('aria-pressed','false');});
+ document.querySelectorAll('.time-options button').forEach(button=>{button.classList.remove('selected');button.setAttribute('aria-pressed','false');});
  document.querySelectorAll('#seatingOptions button').forEach(button=>{
   const active=button.dataset.area==='Indoor';button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));
  });
