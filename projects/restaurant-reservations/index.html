@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ed"><title>Reserve a Table — Olive & Ember</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#">OLIVE <i>&</i> EMBER</a><span class="top-note">A MODERN DINING EXPERIENCE</span><a class="top-link" href="#reserve">RESERVE A TABLE ↗</a></header>
+<main>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">GOOD FOOD. GOOD COMPANY.</span><h1>Make room<br>for <em>moments.</em></h1><p>Thoughtful plates, warm hospitality and a table waiting for you. Plan your next visit in just a few steps.</p><a class="button" href="#reserve">BOOK YOUR TABLE <b>↘</b></a><div class="hours"><span>OPEN DAILY</span><span>12 PM — 3 PM · 7 PM — 11 PM</span></div></div><div class="hero-art"><div class="art-circle"></div><div class="plate"><div class="food food-one"></div><div class="food food-two"></div><div class="food food-three"></div><div class="herb"></div></div><span class="art-caption">A PLACE TO<br>PAUSE & ENJOY</span><span class="art-index">01 / 03</span></div></section>
+<section class="reserve-section" id="reserve"><div class="section-intro"><span class="eyebrow">YOUR EVENING, SORTED</span><h2>Save your<br><em>seat.</em></h2><p>Tell us when you're coming. We'll take care of the details.</p><div class="promise"><span>01</span><p><b>Simple booking</b><small>Choose a date, time and party size.</small></p></div><div class="promise"><span>02</span><p><b>Instant reference</b><small>Get a booking code once you submit.</small></p></div></div>
+<div class="form-card"><div class="form-head"><div><span class="eyebrow">TABLE RESERVATION</span><h3>Book a table</h3></div><span class="form-step">01 — 01</span></div>
+<form id="bookingForm">
+<div class="fields">
+<label>Full name<input name="name" placeholder="e.g. Aisha Patel" required maxlength="80"></label>
+<label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+<label>Mobile number<input name="phone" type="tel" placeholder="+91 98765 43210" required></label>
+<label>Number of guests<select name="guests" required><option value="">Select guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Date<input name="date" id="date" type="date" required></label>
+<label>Preferred time<select name="time" required><option value="">Choose a time</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option></select></label>
+<label class="full">Special request <span class="optional">OPTIONAL</span><textarea name="request" rows="3" placeholder="Celebration, seating preference, dietary notes…"></textarea></label>
+</div>
+<button class="button submit" type="submit">REQUEST RESERVATION <b>↗</b></button>
+<p class="form-note">Demo interaction: reservations are saved in this browser only. No real email or SMS is sent from this static preview.</p>
+</form>
+<div id="confirmation" class="confirmation" hidden aria-live="polite"><div class="check">✓</div><span class="eyebrow">REQUEST RECORDED</span><h3>You're on<br><em>the list.</em></h3><p>Your demo reservation has been recorded in this browser.</p><div class="booking-code"><small>BOOKING REFERENCE</small><strong id="bookingCode"></strong></div><div id="bookingSummary" class="summary"></div><button id="newBooking" class="text-button">MAKE ANOTHER BOOKING ↗</button></div>
+</div></section>
+<section class="bottom-note"><span>OLIVE & EMBER</span><p>Come hungry.<br><em>Leave happy.</em></p><span>AHMEDABAD · INDIA</span></section>
+</main><footer><span>© 2026 OLIVE & EMBER — CONCEPT DEMO</span><a href="https://nazeerux.site">DESIGNED & BUILT BY NAZEER ↗</a></footer>
+<script src="app.js"></script>
+</body></html>
