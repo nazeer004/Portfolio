@@ -1,19 +1,26 @@
-# Restaurant Reservations — Website Demo
+# NM — Kitchen & Table
 
-A responsive restaurant reservation website concept built with HTML, CSS and JavaScript.
+A responsive restaurant website concept with an editorial visual direction, real food and dining photography, a sample menu, restaurant story, space gallery and interactive table-request flow.
 
 ## Live preview
 https://nazeerux.site/projects/restaurant-reservations/
 
-## Current demo behaviour
+## Design direction
+- NM monogram and restaurant identity
+- Original warm neutral / olive / terracotta palette retained
+- Playfair Display and DM Sans typography retained
+- Full-width photography and restrained editorial layouts
+- Responsive navigation and subtle scroll reveals
+- Menu, story, dining-space gallery, visit information and booking form
+
+## Demo behaviour
 - Collects guest details, date, time, party size and special requests.
 - Validates required fields and prevents past dates.
-- Generates a booking reference after submission.
-- Stores demo reservations in the visitor's browser using localStorage.
-- Displays a confirmation state.
+- Generates an NM booking reference after submission.
+- Stores demo requests in the visitor's browser using localStorage.
 
 ## Important limitation
-This GitHub Pages preview is a static front-end demo. It does **not** send real emails, SMS or WhatsApp messages and it does not store reservations on a shared server. The Django + SQLite backend prototype with SMTP email notifications is a separate runnable project; configure its environment variables and deploy it to a Python-capable host before claiming live email delivery.
+This GitHub Pages preview is a static front-end concept. It does **not** send real email, SMS or WhatsApp messages and it does not create a confirmed restaurant reservation. Menu items, prices, operating hours and the Ahmedabad location are illustrative content for the portfolio demo.
 
 ## Stack
-HTML · CSS · JavaScript · Django backend prototype (separate package)
+HTML · CSS · JavaScript
