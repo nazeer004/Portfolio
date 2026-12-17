@@ -6,11 +6,12 @@ const menuToggle=document.getElementById('menuToggle');
 const mainNav=document.getElementById('mainNav');
 const guestCount=document.getElementById('guestCount');
 const timeOptions=document.getElementById('timeOptions');
-const today=new Date();
-today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
-const todayISO=today.toISOString().slice(0,10);
-dateInput.min=todayISO;
-dateInput.value=todayISO;
+const today=new Date();today.setHours(0,0,0,0);
+const todayISO=toISO(today);
+let selectedDate=todayISO;
+let calendarMonth=new Date(today.getFullYear(),today.getMonth(),1);
+function toISO(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+dateInput.value=selectedDate;
 document.getElementById('year').textContent=new Date().getFullYear();
 let guests=2,selectedTime='',selectedArea='Indoor',currentStep=1;
 const progress=[...document.querySelectorAll('.progress-step')];
@@ -30,17 +31,35 @@ function setStep(number){
   item.classList.toggle('active',index===number-1);
   item.classList.toggle('complete',index<number-1);
  });
- const focusTarget=number===1?dateInput:number===2?timeOptions.querySelector('button'):document.getElementById('guestName');
+ const focusTarget=number===1?document.querySelector('.calendar-day.selected')||document.getElementById('nextMonth'):number===2?timeOptions.querySelector('button'):document.getElementById('guestName');
  if(focusTarget)focusTarget.focus({preventScroll:true});
 }
+function renderCalendar(){
+ const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
+ document.getElementById('calendarMonth').textContent=calendarMonth.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const grid=document.getElementById('calendarDays');grid.innerHTML='';
+ const firstDay=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();
+ for(let i=0;i<firstDay;i++){const blank=document.createElement('span');blank.className='calendar-empty';grid.append(blank);}
+ for(let day=1;day<=days;day++){
+  const date=new Date(year,month,day),iso=toISO(date),button=document.createElement('button');
+  button.type='button';button.className='calendar-day'+(iso===selectedDate?' selected':'')+(iso===todayISO?' today':'');
+  button.textContent=String(day);button.disabled=iso<todayISO;button.setAttribute('aria-pressed',String(iso===selectedDate));
+  button.addEventListener('click',()=>{selectedDate=iso;dateInput.value=iso;renderCalendar();document.getElementById('step1Error').textContent='';});
+  grid.append(button);
+ }
+ document.getElementById('prevMonth').disabled=year===today.getFullYear()&&month===today.getMonth();
+}
+document.getElementById('prevMonth').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar();});
+document.getElementById('nextMonth').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar();});
+renderCalendar();
 function updateGuests(){guestCount.textContent=String(guests);}
 document.getElementById('guestMinus').addEventListener('click',()=>{guests=Math.max(1,guests-1);updateGuests();});
 document.getElementById('guestPlus').addEventListener('click',()=>{guests=Math.min(8,guests+1);updateGuests();});
 document.getElementById('continueBooking').addEventListener('click',()=>{
  const error=document.getElementById('step1Error');
- if(!dateInput.value||dateInput.value<todayISO){error.textContent='Please choose today or a future date.';return;}
+ if(!selectedDate||selectedDate<todayISO){error.textContent='Please choose today or a future date.';return;}
  error.textContent='';
- const date=new Date(dateInput.value+'T12:00:00');
+ const date=new Date(selectedDate+'T12:00:00');
  document.getElementById('visitSummary').textContent=date.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+guests+' guests';
  setStep(2);
 });
@@ -87,7 +106,7 @@ form.addEventListener('submit',event=>{
 });
 document.getElementById('newBooking').addEventListener('click',()=>{
  form.reset();guests=2;selectedTime='';selectedArea='Indoor';updateGuests();
- dateInput.value=todayISO;
+ selectedDate=todayISO;dateInput.value=todayISO;calendarMonth=new Date(today.getFullYear(),today.getMonth(),1);renderCalendar();
  timeOptions.querySelectorAll('button').forEach(button=>{button.classList.remove('selected');button.setAttribute('aria-pressed','false');});
  document.querySelectorAll('#seatingOptions button').forEach(button=>{
   const active=button.dataset.area==='Indoor';button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));
