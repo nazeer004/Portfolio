@@ -86,23 +86,34 @@ document.getElementById('continueDetails').addEventListener('click',()=>{
  setStep(3);
 });
 document.getElementById('backTime').addEventListener('click',()=>setStep(2));
-form.addEventListener('submit',event=>{
+const MAIL_ENDPOINT='PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+form.addEventListener('submit',async event=>{
  event.preventDefault();
- const name=form.elements.name.value.trim(),phone=form.elements.phone.value.trim();
+ const name=form.elements.name.value.trim(),phone=form.elements.phone.value.trim(),email=form.elements.email.value.trim();
  const error=document.getElementById('step3Error');
  if(name.length<2){error.textContent='Please enter your name.';form.elements.name.focus();return;}
- if(!/^[+0-9()\s-]{8,18}$/.test(phone)){error.textContent='Please enter a valid phone number.';form.elements.phone.focus();return;}
+ if(!/^[+0-9()\\s-]{8,18}$/.test(phone)){error.textContent='Please enter a valid phone number.';form.elements.phone.focus();return;}
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){error.textContent='Please enter a valid email address.';form.elements.email.focus();return;}
+ if(MAIL_ENDPOINT.startsWith('PASTE_')){error.textContent='Email confirmations are not connected yet. The site owner needs to finish the mail setup.';return;}
  error.textContent='';
+ const submit=form.querySelector('button[type="submit"]');
+ submit.disabled=true;submit.textContent='SENDING REQUEST…';
  const code='NM-'+Math.random().toString(36).slice(2,8).toUpperCase();
- const booking={name,phone,date:dateInput.value,guests,time:selectedTime,area:selectedArea,code,createdAt:new Date().toISOString()};
- let saved=[];try{saved=JSON.parse(localStorage.getItem('nmTableRequests')||'[]');if(!Array.isArray(saved))saved=[];}catch(e){saved=[];}
- saved.push(booking);
- try{localStorage.setItem('nmTableRequests',JSON.stringify(saved));}catch(e){}
- document.getElementById('bookingCode').textContent=code;
- document.getElementById('bookingSummary').textContent=booking.date+' · '+booking.time+' · '+booking.guests+' guests · '+booking.area;
- form.hidden=true;confirmation.hidden=false;
- progress.forEach((item,index)=>{item.classList.toggle('active',index===2);item.classList.toggle('complete',index<2);});
- confirmation.scrollIntoView({behavior:'smooth',block:'center'});
+ const booking={name,phone,email,date:dateInput.value,guests,time:selectedTime,area:selectedArea,code,website:form.elements.website.value,createdAt:new Date().toISOString()};
+ try{
+  await fetch(MAIL_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(booking)});
+  let saved=[];try{saved=JSON.parse(localStorage.getItem('nmTableRequests')||'[]');if(!Array.isArray(saved))saved=[];}catch(e){}
+  saved.push(booking);try{localStorage.setItem('nmTableRequests',JSON.stringify(saved));}catch(e){}
+  document.getElementById('bookingCode').textContent=code;
+  document.getElementById('bookingSummary').textContent=booking.date+' · '+booking.time+' · '+booking.guests+' guests · '+booking.area;
+  document.querySelector('#confirmation > p').textContent='Your request has been submitted. A confirmation email should arrive shortly. Our team will follow up to confirm availability.';
+  form.hidden=true;confirmation.hidden=false;
+  progress.forEach((item,index)=>{item.classList.toggle('active',index===2);item.classList.toggle('complete',index<2);});
+  confirmation.scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(err){
+  error.textContent='We could not submit your request. Please try again.';
+  submit.disabled=false;submit.innerHTML='REQUEST TABLE <span>↗</span>';
+ }
 });
 document.getElementById('newBooking').addEventListener('click',()=>{
  form.reset();guests=2;selectedTime='';selectedArea='Indoor';updateGuests();
