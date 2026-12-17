@@ -1,34 +1,107 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f3ed"><title>Reserve a Table — Olive & Ember</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ed">
+<meta name="description" content="NM — a contemporary Indian dining experience in Ahmedabad. Explore the menu, discover our kitchen and reserve your table.">
+<meta property="og:title" content="NM — A table worth coming back to">
+<meta property="og:description" content="Thoughtful Indian cooking, seasonal ingredients and a warm table. Discover NM.">
+<meta property="og:type" content="website">
+<title>NM — A table worth coming back to</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#">OLIVE <i>&</i> EMBER</a><span class="top-note">A MODERN DINING EXPERIENCE</span><a class="top-link" href="#reserve">RESERVE A TABLE ↗</a></header>
-<main>
-<section class="hero"><div class="hero-copy"><span class="eyebrow">GOOD FOOD. GOOD COMPANY.</span><h1>Make room<br>for <em>moments.</em></h1><p>Thoughtful plates, warm hospitality and a table waiting for you. Plan your next visit in just a few steps.</p><a class="button" href="#reserve">BOOK YOUR TABLE <b>↘</b></a><div class="hours"><span>OPEN DAILY</span><span>12 PM — 3 PM · 7 PM — 11 PM</span></div></div><div class="hero-art"><div class="art-circle"></div><div class="plate"><div class="food food-one"></div><div class="food food-two"></div><div class="food food-three"></div><div class="herb"></div></div><span class="art-caption">A PLACE TO<br>PAUSE & ENJOY</span><span class="art-index">01 / 03</span></div></section>
-<section class="reserve-section" id="reserve"><div class="section-intro"><span class="eyebrow">YOUR EVENING, SORTED</span><h2>Save your<br><em>seat.</em></h2><p>Tell us when you're coming. We'll take care of the details.</p><div class="promise"><span>01</span><p><b>Simple booking</b><small>Choose a date, time and party size.</small></p></div><div class="promise"><span>02</span><p><b>Instant reference</b><small>Get a booking code once you submit.</small></p></div></div>
-<div class="form-card"><div class="form-head"><div><span class="eyebrow">TABLE RESERVATION</span><h3>Book a table</h3></div><span class="form-step">01 — 01</span></div>
-<form id="bookingForm">
-<div class="fields">
-<label>Full name<input name="name" placeholder="e.g. Aisha Patel" required maxlength="80"></label>
-<label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
-<label>Mobile number<input name="phone" type="tel" placeholder="+91 98765 43210" required></label>
-<label>Number of guests<select name="guests" required><option value="">Select guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-<label>Date<input name="date" id="date" type="date" required></label>
-<label>Preferred time<select name="time" required><option value="">Choose a time</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option></select></label>
-<label class="full">Special request <span class="optional">OPTIONAL</span><textarea name="request" rows="3" placeholder="Celebration, seating preference, dietary notes…"></textarea></label>
-</div>
-<button class="button submit" type="submit">REQUEST RESERVATION <b>↗</b></button>
-<p class="form-note">Demo interaction: reservations are saved in this browser only. No real email or SMS is sent from this static preview.</p>
-</form>
-<div id="confirmation" class="confirmation" hidden aria-live="polite"><div class="check">✓</div><span class="eyebrow">REQUEST RECORDED</span><h3>You're on<br><em>the list.</em></h3><p>Your demo reservation has been recorded in this browser.</p><div class="booking-code"><small>BOOKING REFERENCE</small><strong id="bookingCode"></strong></div><div id="bookingSummary" class="summary"></div><button id="newBooking" class="text-button">MAKE ANOTHER BOOKING ↗</button></div>
-</div></section>
-<section class="bottom-note"><span>OLIVE & EMBER</span><p>Come hungry.<br><em>Leave happy.</em></p><span>AHMEDABAD · INDIA</span></section>
-</main><footer><span>© 2026 OLIVE & EMBER — CONCEPT DEMO</span><a href="https://nazeerux.site">DESIGNED & BUILT BY NAZEER ↗</a></footer>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="wordmark" href="#home" aria-label="NM home"><span class="monogram">N<span>M</span></span><span class="wordmark-caption">KITCHEN<br>& TABLE</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation"><span></span><span></span></button>
+  <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+    <a href="#story">OUR STORY</a><a href="#menu">THE MENU</a><a href="#space">THE SPACE</a><a href="#visit">FIND US</a>
+    <a class="nav-book" href="#reserve">BOOK A TABLE <span>↗</span></a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-line"></span> CONTEMPORARY INDIAN DINING · AHMEDABAD</p>
+    <h1>A little more<br>than <em>a meal.</em></h1>
+    <p class="hero-description">A table for long conversations, familiar flavours and something unexpected. Come as you are. Stay a little longer.</p>
+    <div class="hero-actions"><a class="button button-dark" href="#reserve">RESERVE YOUR TABLE <span>↗</span></a><a class="underlink" href="#menu">EXPLORE THE MENU <span>↓</span></a></div>
+    <div class="hero-meta"><span>GOOD FOOD, NO OCCASION NEEDED.</span><span>01 — 04</span></div>
+  </div>
+  <div class="hero-image-wrap">
+    <img class="hero-image" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=88" alt="An intimate restaurant table set for dinner" fetchpriority="high">
+    <div class="image-caption"><span>THE ART OF GATHERING</span><span>01 / THE EXPERIENCE</span></div>
+    <div class="hero-stamp" aria-hidden="true"><span>GOOD FOOD</span><b>NM</b><span>GOOD COMPANY</span></div>
+  </div>
+</section>
+<div class="ticker" aria-label="A reason to gather"><div class="ticker-track"><span>MADE TO BE SHARED</span><i>✳</i><span>ROOTED IN FLAVOUR</span><i>✳</i><span>STAY FOR ONE MORE</span><i>✳</i><span>MADE TO BE SHARED</span><i>✳</i><span>ROOTED IN FLAVOUR</span><i>✳</i><span>STAY FOR ONE MORE</span><i>✳</i></div></div>
+<section class="intro section-pad" id="story">
+  <div class="section-index"><span>01 / THE IDEA</span><span>HOSPITALITY, WITH HEART</span></div>
+  <div class="intro-grid">
+    <h2>Food brings us<br>to the table.<br><em>People make it.</em></h2>
+    <div class="intro-copy"><p class="lead">At NM, we believe the best meals are never just about what's on the plate.</p><p>They're about the people across from you, the stories that unfold between courses and the small rituals that make an ordinary evening feel like something worth remembering.</p><a class="underlink" href="#space">A LOOK INSIDE <span>↗</span></a></div>
+  </div>
+</section>
+<section class="menu-section section-pad" id="menu">
+  <div class="section-heading"><div><p class="eyebrow">02 / FROM OUR KITCHEN</p><h2>A menu with<br><em>good instincts.</em></h2></div><p class="heading-note">Familiar at heart. Curious by nature. A selection made for passing plates and ordering one more thing for the table.</p></div>
+  <div class="menu-feature">
+    <div class="menu-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" alt="A freshly prepared seasonal dish with herbs and vegetables" loading="lazy"><span class="photo-label">FRESH FROM THE KITCHEN</span></div>
+    <div class="menu-list">
+      <div class="menu-category"><span>01</span><h3>To begin</h3><small>Something to start the conversation</small></div>
+      <article class="dish"><div><h4>Charred corn chaat</h4><p>Smoky corn · green chutney · lime</p></div><span>₹ 240</span></article>
+      <article class="dish"><div><h4>Paneer tikka</h4><p>House marinade · mint · pickled onion</p></div><span>₹ 320</span></article>
+      <article class="dish"><div><h4>Seasonal soup</h4><p>Market vegetables · toasted seeds</p></div><span>₹ 210</span></article>
+      <div class="menu-category second-category"><span>02</span><h3>For the table</h3><small>Made for sharing, or not</small></div>
+      <article class="dish"><div><h4>Slow-cooked dal</h4><p>Black lentils · cultured cream · spice</p></div><span>₹ 360</span></article>
+      <article class="dish"><div><h4>House biryani</h4><p>Fragrant basmati · whole spices · raita</p></div><span>₹ 420</span></article>
+      <article class="dish"><div><h4>Seasonal vegetables</h4><p>Local produce · toasted spices</p></div><span>₹ 340</span></article>
+      <p class="menu-disclaimer">A sample concept menu for this website demo. Items and prices are illustrative.</p>
+    </div>
+  </div>
+  <div class="menu-bottom"><span>GOOD THINGS TAKE TIME.</span><a href="#reserve" class="underlink">SAVE YOUR SEAT <span>↗</span></a></div>
+</section>
+<section class="statement">
+  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=88" alt="Warmly lit dining room with tables ready for guests" loading="lazy">
+  <div class="statement-overlay"><p class="eyebrow">NOT JUST A PLACE TO EAT</p><h2>Come for the food.<br><em>Make a night of it.</em></h2><a class="button button-light" href="#reserve">PLAN YOUR VISIT <span>↗</span></a></div>
+  <span class="statement-index">03 / THE FEELING</span>
+</section>
+<section class="space-section section-pad" id="space">
+  <div class="section-heading space-heading"><div><p class="eyebrow">03 / THE SPACE</p><h2>Settle in.<br><em>Stay awhile.</em></h2></div><p class="heading-note">An easy-going room made for first dates, family dinners, catching up and all the occasions in between.</p></div>
+  <div class="space-grid">
+    <figure class="space-large"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=85" alt="Restaurant interior with warm natural materials and intimate seating" loading="lazy"><figcaption>ROOM FOR EVERY KIND OF GATHERING <span>01</span></figcaption></figure>
+    <figure class="space-small"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1000&q=85" alt="Thoughtfully arranged restaurant table setting" loading="lazy"><figcaption>THE DETAILS MATTER <span>02</span></figcaption></figure>
+    <figure class="space-small lower-photo"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=1000&q=85" alt="A beautifully plated dish ready to be served" loading="lazy"><figcaption>MADE WITH CARE <span>03</span></figcaption></figure>
+  </div>
+</section>
+<section class="quote-section"><span class="quote-mark">“</span><blockquote>The best seat in the house is the one shared with your favourite people.</blockquote><span class="quote-credit">THE NM WAY</span></section>
+<section class="reservation-section section-pad" id="reserve">
+  <div class="reservation-copy"><p class="eyebrow">04 / YOUR TABLE IS WAITING</p><h2>Make it<br><em>a date.</em></h2><p>Pick a time, bring your people and leave the rest to us. We’ll be ready when you arrive.</p><div class="reservation-detail"><span>01</span><div><b>Choose your moment</b><small>Select a date, time and party size.</small></div></div><div class="reservation-detail"><span>02</span><div><b>We’ll save you a seat</b><small>Get a booking reference instantly.</small></div></div></div>
+  <div class="booking-panel">
+    <div class="booking-top"><div><span class="eyebrow">TABLE REQUEST</span><h3>Book a table</h3></div><span class="booking-number">NM / 001</span></div>
+    <form id="bookingForm">
+      <div class="form-grid">
+        <label>YOUR NAME<input name="name" autocomplete="name" placeholder="Full name" required maxlength="80"></label>
+        <label>EMAIL ADDRESS<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>PHONE NUMBER<input name="phone" type="tel" autocomplete="tel" placeholder="+91" required></label>
+        <label>GUESTS<select name="guests" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+        <label>DATE<input name="date" id="date" type="date" required></label>
+        <label>TIME<select name="time" required><option value="">Choose a time</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option></select></label>
+        <label class="form-wide">ANYTHING WE SHOULD KNOW? <span class="optional">OPTIONAL</span><textarea name="request" rows="2" placeholder="A celebration, seating preference…"></textarea></label>
+      </div>
+      <button class="button button-dark submit-button" type="submit">REQUEST A TABLE <span>↗</span></button>
+      <p class="booking-note">This is an interactive portfolio demo. Requests are stored in this browser only; no real reservation is sent to a restaurant.</p>
+    </form>
+    <div id="confirmation" class="confirmation" hidden aria-live="polite"><div class="confirm-icon">✓</div><span class="eyebrow">REQUEST SAVED</span><h3>We'll save<br><em>the moment.</em></h3><p>Your demo request has been recorded in this browser.</p><div class="reference"><small>YOUR REFERENCE</small><strong id="bookingCode"></strong></div><p id="bookingSummary" class="confirm-summary"></p><button id="newBooking" class="underlink" type="button">MAKE ANOTHER REQUEST ↗</button></div>
+  </div>
+</section>
+<section class="visit-section section-pad" id="visit"><div class="visit-left"><p class="eyebrow">COME FIND US</p><h2>See you<br><em>around.</em></h2><p>NM is imagined as a neighbourhood dining room in Ahmedabad — a place to return to, not just pass through.</p></div><div class="visit-right"><div class="visit-row"><span>LOCATION</span><b>Ahmedabad, Gujarat<br>India</b></div><div class="visit-row"><span>HOURS</span><b>Lunch · 12:00 PM — 3:00 PM<br>Dinner · 7:00 PM — 11:00 PM</b></div><div class="visit-row"><span>GOOD TO KNOW</span><b>For groups and special occasions,<br>please use the table request above.</b></div><a class="button button-dark" href="#reserve">FIND YOUR TABLE <span>↗</span></a></div></section>
+</main>
+<footer class="site-footer"><a class="footer-mark" href="#home">NM<span>.</span></a><span>GOOD FOOD. GOOD PEOPLE. GOOD EVENINGS.</span><a href="#home">BACK TO TOP ↑</a><small>© <span id="year"></span> NM KITCHEN & TABLE · CONCEPT WEBSITE BY NAZEER</small></footer>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
