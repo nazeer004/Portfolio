@@ -30,3 +30,22 @@ This GitHub Pages preview is a static front-end concept. It does **not** check r
 
 ## Stack
 HTML · CSS · JavaScript
+
+
+## Email confirmation setup (required once)
+The booking UI now includes the guest's email address. Email delivery uses the Google Apps Script backend in `mail-backend/Code.gs`.
+
+To activate it:
+1. Sign in to Google as **nmukhasam@gmail.com** and open https://script.google.com/home/projects/create.
+2. Replace the starter code with the contents of `mail-backend/Code.gs` from this repository.
+3. Save the Apps Script project.
+4. Choose **Deploy → New deployment → Web app**.
+5. Set **Execute as: Me** and access to **Anyone** so website visitors can submit requests. Review Google's public-web-app warning before deploying.
+6. Authorize the requested mail-sending permission and deploy. Copy the Web app URL ending in `/exec`.
+7. In `app.js`, replace `PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE` in `MAIL_ENDPOINT` with that URL, then commit the change.
+
+The backend sends (a) a request notification to the owner inbox and (b) an acknowledgement to the guest. The guest email explicitly says the request is not confirmed until availability is checked. Apps Script runs as the account that deploys it, so deploy while signed into the specified Gmail account. Google Apps Script web app deployment and mail permissions are documented here:
+- https://developers.google.com/apps-script/guides/web
+- https://developers.google.com/apps-script/reference/mail
+
+**Until the deployment URL is configured in `app.js`, the website will not send email.** Do not publish the endpoint as a secret; add abuse controls and monitor quotas before using this for a real restaurant.
