@@ -81,22 +81,27 @@
 <section class="quote-section"><span class="quote-mark">“</span><blockquote>The best seat in the house is the one shared with your favourite people.</blockquote><span class="quote-credit">THE NM WAY</span></section>
 <section class="reservation-section section-pad" id="reserve">
   <div class="reservation-copy"><p class="eyebrow">04 / YOUR TABLE IS WAITING</p><h2>Make it<br><em>a date.</em></h2><p>Pick a time, bring your people and leave the rest to us. We’ll be ready when you arrive.</p><div class="reservation-detail"><span>01</span><div><b>Choose your moment</b><small>Select a date, time and party size.</small></div></div><div class="reservation-detail"><span>02</span><div><b>We’ll save you a seat</b><small>Get a booking reference instantly.</small></div></div></div>
-  <div class="booking-panel">
-    <div class="booking-top"><div><span class="eyebrow">TABLE REQUEST</span><h3>Book a table</h3></div><span class="booking-number">NM / 001</span></div>
-    <form id="bookingForm">
-      <div class="form-grid">
-        <label>YOUR NAME<input name="name" autocomplete="name" placeholder="Full name" required maxlength="80"></label>
-        <label>EMAIL ADDRESS<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-        <label>PHONE NUMBER<input name="phone" type="tel" autocomplete="tel" placeholder="+91" required></label>
-        <label>GUESTS<select name="guests" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-        <label>DATE<input name="date" id="date" type="date" required></label>
-        <label>TIME<select name="time" required><option value="">Choose a time</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option></select></label>
-        <label class="form-wide">ANYTHING WE SHOULD KNOW? <span class="optional">OPTIONAL</span><textarea name="request" rows="2" placeholder="A celebration, seating preference…"></textarea></label>
-      </div>
-      <button class="button button-dark submit-button" type="submit">REQUEST A TABLE <span>↗</span></button>
-      <p class="booking-note">This is an interactive portfolio demo. Requests are stored in this browser only; no real reservation is sent to a restaurant.</p>
+  <div class="booking-panel booking-panel-flow">
+    <div class="booking-top"><div><span class="eyebrow">A FEW QUICK DETAILS</span><h3>Find your table</h3></div><span class="booking-number">NM / 001</span></div>
+    <div class="booking-progress" aria-label="Booking progress"><span class="progress-step active" data-progress="1"><b>01</b> YOUR VISIT</span><i></i><span class="progress-step" data-progress="2"><b>02</b> YOUR DETAILS</span></div>
+    <form id="bookingForm" novalidate>
+      <section class="booking-step" id="bookingStep1" aria-labelledby="stepTitle1">
+        <div class="step-heading"><h4 id="stepTitle1">When are you joining us?</h4><p>Choose a date, your party size and a time.</p></div>
+        <label class="booking-field">DATE<input name="date" id="date" type="date" required></label>
+        <div class="booking-field"><span class="field-label">HOW MANY GUESTS?</span><div class="guest-picker"><button type="button" id="guestMinus" aria-label="Remove one guest">−</button><strong id="guestCount">2</strong><span>guests</span><button type="button" id="guestPlus" aria-label="Add one guest">+</button></div></div>
+        <div class="booking-field"><span class="field-label">PICK A TIME</span><div class="time-options" id="timeOptions"><button type="button" data-time="12:00 PM">12:00</button><button type="button" data-time="12:30 PM">12:30</button><button type="button" data-time="1:00 PM">1:00</button><button type="button" data-time="1:30 PM">1:30</button><button type="button" data-time="7:00 PM">7:00</button><button type="button" data-time="7:30 PM">7:30</button><button type="button" data-time="8:00 PM">8:00</button><button type="button" data-time="8:30 PM">8:30</button><button type="button" data-time="9:00 PM">9:00</button></div></div>
+        <p class="booking-error" id="step1Error" role="alert"></p><button class="button button-dark submit-button" id="continueBooking" type="button">CONTINUE <span>→</span></button><p class="booking-note">No account. No long form. Just a few details.</p>
+      </section>
+      <section class="booking-step" id="bookingStep2" aria-labelledby="stepTitle2" hidden>
+        <button class="booking-back" id="backBooking" type="button">← BACK TO YOUR VISIT</button>
+        <div class="step-heading"><h4 id="stepTitle2">Who’s joining us?</h4><p>Just tell us how to reach you.</p></div>
+        <div class="booking-summary" id="bookingSummaryPreview"></div>
+        <label class="booking-field">YOUR NAME<input name="name" autocomplete="name" placeholder="First and last name" required maxlength="80"></label>
+        <label class="booking-field">PHONE NUMBER<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required minlength="8" maxlength="18"></label>
+        <p class="booking-error" id="step2Error" role="alert"></p><button class="button button-dark submit-button" type="submit">REQUEST THIS TABLE <span>↗</span></button><p class="booking-note">Demo only: no real reservation is sent or confirmed.</p>
+      </section>
     </form>
-    <div id="confirmation" class="confirmation" hidden aria-live="polite"><div class="confirm-icon">✓</div><span class="eyebrow">REQUEST SAVED</span><h3>We'll save<br><em>the moment.</em></h3><p>Your demo request has been recorded in this browser.</p><div class="reference"><small>YOUR REFERENCE</small><strong id="bookingCode"></strong></div><p id="bookingSummary" class="confirm-summary"></p><button id="newBooking" class="underlink" type="button">MAKE ANOTHER REQUEST ↗</button></div>
+    <div id="confirmation" class="confirmation" hidden aria-live="polite"><div class="confirm-icon">✓</div><span class="eyebrow">REQUEST SAVED</span><h3>Your table<br><em>is noted.</em></h3><p>Your demo request has been saved in this browser.</p><div class="reference"><small>YOUR REFERENCE</small><strong id="bookingCode"></strong></div><p id="bookingSummary" class="confirm-summary"></p><button id="newBooking" class="underlink" type="button">MAKE ANOTHER REQUEST ↗</button></div>
   </div>
 </section>
 <section class="visit-section section-pad" id="visit"><div class="visit-left"><p class="eyebrow">COME FIND US</p><h2>See you<br><em>around.</em></h2><p>NM is imagined as a neighbourhood dining room in Ahmedabad — a place to return to, not just pass through.</p></div><div class="visit-right"><div class="visit-row"><span>LOCATION</span><b>Ahmedabad, Gujarat<br>India</b></div><div class="visit-row"><span>HOURS</span><b>Lunch · 12:00 PM — 3:00 PM<br>Dinner · 7:00 PM — 11:00 PM</b></div><div class="visit-row"><span>GOOD TO KNOW</span><b>For groups and special occasions,<br>please use the table request above.</b></div><a class="button button-dark" href="#reserve">FIND YOUR TABLE <span>↗</span></a></div></section>
